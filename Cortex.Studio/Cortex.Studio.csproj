@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cortex.CodeGenerator\Cortex.Studio.CodeGenerator.csproj" />
+    <ProjectReference Include="..\Cortex.Documents\Cortex.Studio.Documents.csproj" />
+    <ProjectReference Include="..\Cortex.ProjectManagement\Cortex.Studio.ProjectManagement.csproj" />
+    <ProjectReference Include="..\Cortex.Studio.BusinessObjects\Cortex.Studio.BusinessObjects.csproj" />
+    <ProjectReference Include="..\Cortex.Studio.Configuration\Cortex.Studio.Configuration.csproj" />
+    <ProjectReference Include="..\Cortex.Studio.DbManagement\Cortex.Studio.DbManagement.csproj" />
+    <ProjectReference Include="..\Cortex.Studio.Global\Cortex.Studio.Global.csproj" />
+  </ItemGroup>
+
+</Project>

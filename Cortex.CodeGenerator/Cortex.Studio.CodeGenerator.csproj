@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Attributes\" />
+    <Folder Include="Classes\" />
+    <Folder Include="Forms\" />
+    <Folder Include="Handlers\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cortex.Studio.BusinessObjects\Cortex.Studio.BusinessObjects.csproj" />
+    <ProjectReference Include="..\Cortex.Studio.Configuration\Cortex.Studio.Configuration.csproj" />
+    <ProjectReference Include="..\Cortex.Studio.Global\Cortex.Studio.Global.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,95 @@
+﻿using Cortex.Studio.Theme;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Cortex.Studio.Components
+{
+    public class CxActionCard : CxCard
+    {
+        private readonly Label _iconLabel;
+        private readonly Label _titleLabel;
+        private readonly Label _descriptionLabel;
+
+        public event EventHandler? ActionClicked;
+
+        public string Icon
+        {
+            get => _iconLabel.Text;
+            set => _iconLabel.Text = value;
+        }
+
+        public string Title
+        {
+            get => _titleLabel.Text;
+            set => _titleLabel.Text = value;
+        }
+
+        public string Description
+        {
+            get => _descriptionLabel.Text;
+            set => _descriptionLabel.Text = value;
+        }
+
+        public CxActionCard()
+        {
+            Size = new Size(270, 110);
+            Cursor = Cursors.Hand;
+
+            _iconLabel = new Label
+            {
+                Dock = DockStyle.Left,
+                Width = 46,
+                Font = CxFonts.Icon(18),
+                ForeColor = CxTheme.TextPrimary,
+                TextAlign = ContentAlignment.TopCenter
+            };
+
+            Panel textPanel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(12, 0, 0, 0),
+                BackColor = Color.Transparent
+            };
+
+            _titleLabel = new Label
+            {
+                Dock = DockStyle.Top,
+                Height = 28,
+                Font = CxFonts.TextBold(10),
+                ForeColor = CxTheme.TextPrimary,
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+
+            _descriptionLabel = new Label
+            {
+                Dock = DockStyle.Fill,
+                Font = CxFonts.Text(8.5f),
+                ForeColor = CxTheme.TextSecondary,
+                TextAlign = ContentAlignment.TopLeft
+            };
+
+            textPanel.Controls.Add(_descriptionLabel);
+            textPanel.Controls.Add(_titleLabel);
+
+            Controls.Add(textPanel);
+            Controls.Add(_iconLabel);
+
+            AttachClick(this);
+            AttachClick(_iconLabel);
+            AttachClick(_titleLabel);
+            AttachClick(_descriptionLabel);
+            AttachClick(textPanel);
+
+            MouseEnter += (_, _) => BackColor = CxTheme.SurfaceHover;
+            MouseLeave += (_, _) => BackColor = CxTheme.Surface;
+        }
+
+        private void AttachClick(Control control)
+        {
+            control.Click += (_, e) => ActionClicked?.Invoke(this, e);
+        }
+    }
+}
